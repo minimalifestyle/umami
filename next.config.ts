@@ -2,7 +2,7 @@ import 'dotenv/config';
 import createNextIntlPlugin from 'next-intl/plugin';
 import { readFileSync } from 'node:fs';
 const pkg = JSON.parse(readFileSync('./package.json', 'utf8'));
-import { getContentSecurityPolicy } from './src/lib/csp';
+function getContentSecurityPolicy() { let api = ''; try { api = new URL(process.env.API_URL || '').origin; } catch {} const connectSrc = ["'self'", 'https:', api].filter(Boolean).join(' '); const frameAncestors = ["'self'", process.env.ALLOWED_FRAME_URLS || ''].filter(Boolean).join(' '); return ["default-src 'self'", "img-src 'self' https: data: blob:", "script-src 'self' 'unsafe-eval' 'unsafe-inline'", "style-src 'self' 'unsafe-inline'", `connect-src ${connectSrc}`, "frame-src 'self' http: https:", `frame-ancestors ${frameAncestors}`].join('; ') + ';'; }
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
